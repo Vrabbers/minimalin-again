@@ -468,13 +468,13 @@ static void weather_info_update_proc(TextBlock *block)
     const int timeout = weather_timeout(context);
     const int expiration = weather->timestamp + timeout + WEATHER_VISIBLE_TOLERANCE;
     const bool weather_valid = time(NULL) < expiration;
-    char info_buffer[6] = {0};
+    char info_buffer[8] = {0};
     if (weather_valid && !weather->failed)
     {
         const int temp = weather->temperature;
         const bool is_farhrenheit = config_get_int(config, ConfigKeyTemperatureUnit) == Fahrenheit;
         const int converted_temp = is_farhrenheit ? (temp * 9 + 2) / 5 + 32 : temp;
-        snprintf(info_buffer, 6, "%c%d°", weather->icon, converted_temp);
+        snprintf(info_buffer, sizeof(info_buffer), "%c%d°", weather->icon, converted_temp);
     }
     else if (weather->failed)
     {
